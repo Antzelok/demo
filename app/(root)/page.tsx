@@ -1,10 +1,19 @@
+import Hero from "@/components/sections/Hero";
+import Services from "@/components/sections/Services";
+import Process from "@/components/sections/Process";
+import Portfolio from "@/components/sections/Portfolio";
+import Contact from "@/components/sections/Contact";
+
 const HomePage = () => {
   return (
-    <div>
-      <h1>Welcome to the Home Page</h1>
-      <p>This is the main content of the home page.</p>
-    </div>
+    <>
+      <Hero />
+      <Services />
+      <Process />
+      <Portfolio />
+      <Contact />
+    </>
   );
-}
+};
 
 export default HomePage;
