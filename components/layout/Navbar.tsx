@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { NAV_LINKS } from "@/lib/constants";
+import { Button } from "@/components/ui/button";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -50,13 +51,12 @@ const Navbar = () => {
           </ul>
 
           {/* CTA Button */}
-          <Link
-            href="#contact"
-            className="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-full border border-blue-500/60 text-blue-400 text-sm font-medium hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all duration-300"
+          <Button
+            render={<Link href="#contact" />}
+            className="hidden md:flex rounded-full border border-blue-500/60 bg-transparent text-blue-400 text-sm font-medium hover:bg-blue-600 hover:border-blue-600 hover:text-white h-10 px-5 gap-2"
           >
-            Start Project
-            <ArrowRight size={14} />
-          </Link>
+            Start Project <ArrowRight size={14} />
+          </Button>
 
           {/* Mobile Toggle */}
           <button
@@ -85,13 +85,12 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
-          <Link
-            href="#contact"
-            onClick={() => setMenuOpen(false)}
-            className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full border border-blue-500/60 text-blue-400 text-sm font-medium hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all"
+          <Button
+            render={<Link href="#contact" onClick={() => setMenuOpen(false)} />}
+            className="w-full rounded-full border border-blue-500/60 bg-transparent text-blue-400 text-sm font-medium hover:bg-blue-600 hover:border-blue-600 hover:text-white h-11 gap-2"
           >
             Start Project <ArrowRight size={14} />
-          </Link>
+          </Button>
         </div>
       )}
     </nav>

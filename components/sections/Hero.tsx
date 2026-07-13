@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Phone, ArrowRight, ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 const Hero = () => {
   return (
@@ -31,10 +33,10 @@ const Hero = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center min-h-[85vh]">
           {/* Left — Headline */}
           <div className="flex flex-col justify-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blue-700/50 bg-blue-950/40 text-blue-400 text-xs font-medium tracking-wider mb-6 w-fit">
+            <Badge className="h-auto px-4 py-2 rounded-full border-blue-700/50 bg-blue-950/40 text-blue-400 text-xs font-medium tracking-wider mb-6 gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
               WEB APP COMPANY
-            </div>
+            </Badge>
 
             <h1 className="text-5xl md:text-6xl xl:text-7xl font-black leading-[1.05] text-white mb-6">
               Your{" "}
@@ -54,19 +56,20 @@ const Hero = () => {
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="#contact"
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-7 py-3.5 rounded-full font-semibold text-sm transition-all duration-300 shadow-lg shadow-blue-900/40 hover:shadow-blue-600/30"
+              <Button
+                render={<Link href="#contact" />}
+                className="rounded-full bg-blue-600 hover:bg-blue-500 text-white px-7 h-12 font-semibold text-sm shadow-lg shadow-blue-900/40 border-0 gap-2"
               >
                 <Phone size={15} />
                 Schedule a Call
-              </Link>
-              <Link
-                href="#portfolio"
-                className="inline-flex items-center gap-2 text-gray-300 hover:text-blue-400 text-sm font-medium transition-colors duration-200"
+              </Button>
+              <Button
+                render={<Link href="#portfolio" />}
+                variant="ghost"
+                className="text-gray-300 hover:text-blue-400 hover:bg-transparent gap-1.5 text-sm font-medium px-0"
               >
                 View Our Work <ArrowRight size={15} />
-              </Link>
+              </Button>
             </div>
 
             {/* Previously worked with */}

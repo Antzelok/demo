@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { PROJECTS } from "@/lib/constants";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 const Portfolio = () => {
   return (
@@ -16,30 +19,30 @@ const Portfolio = () => {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
           <div>
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-700/40 bg-blue-950/30 text-blue-400 text-xs font-medium tracking-wider mb-5">
+            <Badge className="h-auto px-4 py-1.5 rounded-full border-blue-700/40 bg-blue-950/30 text-blue-400 text-xs font-medium tracking-wider mb-5 gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
               PORTFOLIO
-            </div>
+            </Badge>
             <h2 className="text-4xl md:text-5xl font-black text-white leading-tight">
               Take a look at the latest
               <br />
               <span className="text-blue-400">projects we have done</span>
             </h2>
           </div>
-          <Link
-            href="#contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-blue-700/50 text-blue-400 text-sm font-medium hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all duration-300 whitespace-nowrap h-fit"
+          <Button
+            render={<Link href="#contact" />}
+            className="rounded-full border border-blue-700/50 bg-transparent text-blue-400 text-sm font-medium hover:bg-blue-600 hover:border-blue-600 hover:text-white h-11 px-6 gap-2 whitespace-nowrap"
           >
             All Projects <ArrowRight size={14} />
-          </Link>
+          </Button>
         </div>
 
         {/* Project grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {PROJECTS.map((project) => (
-            <div
+            <Card
               key={project.title}
-              className="group relative rounded-2xl overflow-hidden border border-blue-900/30 hover:border-blue-600/50 transition-all duration-300 cursor-pointer"
+              className="group relative rounded-2xl overflow-hidden border-blue-900/30 hover:border-blue-600/50 transition-all duration-300 cursor-pointer shadow-none ring-0 bg-transparent p-0 gap-0"
             >
               {/* Gradient placeholder image */}
               <div
@@ -62,9 +65,9 @@ const Portfolio = () => {
 
               {/* Content */}
               <div className="bg-[#070712] p-6">
-                <span className="inline-block px-3 py-1 rounded-full bg-blue-950/60 border border-blue-800/40 text-blue-400 text-xs font-medium mb-3">
+                <Badge className="h-auto px-3 py-1 rounded-full bg-blue-950/60 border-blue-800/40 text-blue-400 text-xs font-medium mb-3">
                   {project.category}
-                </span>
+                </Badge>
                 <h3 className="text-white font-bold text-lg mb-2 group-hover:text-blue-300 transition-colors">
                   {project.title}
                 </h3>
@@ -72,7 +75,7 @@ const Portfolio = () => {
                   {project.description}
                 </p>
               </div>
-            </div>
+            </Card>
           ))}
         </div>
       </div>

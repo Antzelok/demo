@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { TESTIMONIALS } from "@/lib/constants";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 const Testimonials = () => {
   const [active, setActive] = useState(0);
@@ -23,10 +25,10 @@ const Testimonials = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-700/40 bg-blue-950/30 text-blue-400 text-xs font-medium tracking-wider mb-5">
+          <Badge className="h-auto px-4 py-1.5 rounded-full border-blue-700/40 bg-blue-950/30 text-blue-400 text-xs font-medium tracking-wider mb-5 gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
             TESTIMONIALS
-          </div>
+          </Badge>
           <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
             Client <span className="text-blue-400">Talking</span>
           </h2>
@@ -64,20 +66,24 @@ const Testimonials = () => {
           <div className="flex flex-col gap-5">
             {/* Navigation controls */}
             <div className="flex items-center gap-3 mb-2">
-              <button
+              <Button
                 onClick={prev}
-                className="w-11 h-11 flex items-center justify-center rounded-full border border-blue-800/50 text-gray-400 hover:border-blue-500 hover:text-blue-400 transition-all duration-200"
+                variant="outline"
+                size="icon-sm"
+                className="size-11 rounded-full border-blue-800/50 bg-transparent text-gray-400 hover:border-blue-500 hover:text-blue-400 hover:bg-transparent"
                 aria-label="Previous testimonial"
               >
                 <ChevronLeft size={18} />
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={next}
-                className="w-11 h-11 flex items-center justify-center rounded-full border border-blue-800/50 text-gray-400 hover:border-blue-500 hover:text-blue-400 transition-all duration-200"
+                variant="outline"
+                size="icon-sm"
+                className="size-11 rounded-full border-blue-800/50 bg-transparent text-gray-400 hover:border-blue-500 hover:text-blue-400 hover:bg-transparent"
                 aria-label="Next testimonial"
               >
                 <ChevronRight size={18} />
-              </button>
+              </Button>
               <div className="flex items-center gap-2 ml-2">
                 {TESTIMONIALS.map((_, i) => (
                   <button
@@ -101,7 +107,7 @@ const Testimonials = () => {
                 onClick={() =>
                   setActive(TESTIMONIALS.findIndex((x) => x.name === t.name))
                 }
-                className="bg-white/3 border border-blue-900/30 hover:border-blue-700/50 rounded-2xl p-6 cursor-pointer transition-all duration-300 hover:bg-blue-950/20"
+                className="bg-white/3 border-blue-900/30 hover:border-blue-700/50 rounded-2xl shadow-none ring-0 p-6 cursor-pointer transition-all duration-300 hover:bg-blue-950/20"
               >
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-8 h-8 rounded-full bg-linear-to-br from-blue-700 to-blue-500 flex items-center justify-center text-white font-bold text-xs">

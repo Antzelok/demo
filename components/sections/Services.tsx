@@ -7,6 +7,8 @@ import {
   Cloud,
 } from "lucide-react";
 import { SERVICES } from "@/lib/constants";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 const iconMap: Record<string, React.ElementType> = {
   Palette,
@@ -31,10 +33,10 @@ const Services = () => {
         {/* Section header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
           <div>
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-700/40 bg-blue-950/30 text-blue-400 text-xs font-medium tracking-wider uppercase mb-5">
+            <Badge className="h-auto px-4 py-1.5 rounded-full border-blue-700/40 bg-blue-950/30 text-blue-400 text-xs font-medium tracking-wider uppercase mb-5 gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
               Why Choose Us
-            </div>
+            </Badge>
             <h2 className="text-4xl md:text-5xl font-black text-white leading-tight">
               Our Comprehensive
               <br />
@@ -48,9 +50,9 @@ const Services = () => {
           {SERVICES.map((service, i) => {
             const Icon = iconMap[service.icon];
             return (
-              <div
+              <Card
                 key={service.title}
-                className="group relative bg-white/3 border border-blue-900/30 hover:border-blue-600/50 rounded-2xl p-7 transition-all duration-300 hover:bg-blue-950/20 cursor-default"
+                className="group relative bg-white/3 border-blue-900/30 hover:border-blue-600/50 rounded-2xl shadow-none ring-0 transition-all duration-300 hover:bg-blue-950/20 cursor-default overflow-visible p-7"
               >
                 {/* Glow on hover */}
                 <div className="absolute inset-0 rounded-2xl bg-linear-to-br from-blue-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -76,7 +78,7 @@ const Services = () => {
                 <span className="absolute top-6 right-7 text-blue-900/60 text-xs font-mono">
                   0{i + 1}
                 </span>
-              </div>
+              </Card>
             );
           })}
         </div>
