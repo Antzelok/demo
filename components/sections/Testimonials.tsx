@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { TESTIMONIALS } from "@/lib/constants";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 const Testimonials = () => {
   const [active, setActive] = useState(0);
@@ -102,7 +103,7 @@ const Testimonials = () => {
 
             {/* Other testimonial preview cards */}
             {TESTIMONIALS.filter((_, i) => i !== active).map((t) => (
-              <div
+              <Card
                 key={t.name}
                 onClick={() =>
                   setActive(TESTIMONIALS.findIndex((x) => x.name === t.name))
@@ -123,7 +124,7 @@ const Testimonials = () => {
                 <p className="text-gray-400 text-sm leading-relaxed line-clamp-2">
                   {t.quote}
                 </p>
-              </div>
+              </Card>
             ))}
           </div>
         </div>

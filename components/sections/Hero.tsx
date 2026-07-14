@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 const Hero = () => {
   return (
@@ -10,7 +11,7 @@ const Hero = () => {
       {/* Background image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/bg.png"
+          src="/back.png"
           alt="Drawbridge background"
           fill
           className="object-cover"
@@ -61,32 +62,28 @@ const Hero = () => {
             </h1>
 
             {/* Mobile Discover */}
-            <Link
-              href="#services"
-              className="lg:hidden inline-flex items-center gap-3 mt-8 group"
+            <Button
+              render={<Link href="#services" />}
+              className="lg:hidden relative mt-8 border border-white/20 px-7 py-3 hover:border-teal-400/60 transition-colors duration-300 rounded-none bg-transparent h-auto group"
             >
-              <div className="relative border border-white/20 px-7 py-3 hover:border-teal-400/60 transition-colors duration-300">
-                <CornerBrackets />
-                <span className="text-white tracking-[0.22em] text-xs font-semibold group-hover:text-teal-400 transition-colors">
-                  DISCOVER
-                </span>
-              </div>
-            </Link>
+              <CornerBrackets />
+              <span className="text-white tracking-[0.22em] text-xs font-semibold group-hover:text-teal-400 transition-colors">
+                DISCOVER
+              </span>
+            </Button>
           </div>
 
           {/* Desktop Discover button */}
-          <Link
-            href="#services"
-            className="hidden lg:block shrink-0 group"
+          <Button
+            render={<Link href="#services" />}
+            className="hidden lg:flex shrink-0 relative border border-white/20 px-12 py-5 hover:border-teal-400/50 transition-colors duration-300 rounded-none bg-transparent h-auto group"
             aria-label="Discover our services"
           >
-            <div className="relative border border-white/18 px-12 py-5 hover:border-teal-400/50 transition-colors duration-300">
-              <CornerBrackets />
-              <span className="block text-white tracking-[0.22em] text-sm font-semibold group-hover:text-teal-400 transition-colors">
-                DISCOVER
-              </span>
-            </div>
-          </Link>
+            <CornerBrackets />
+            <span className="text-white tracking-[0.22em] text-sm font-semibold group-hover:text-teal-400 transition-colors">
+              DISCOVER
+            </span>
+          </Button>
         </div>
 
         {/* Bottom — utility links (Sirin Labs bottom-right icons) */}

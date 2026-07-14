@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/lib/constants";
+import { Button } from "@/components/ui/button";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -58,22 +59,24 @@ const Navbar = () => {
               ))}
             </ul>
 
-            <Link
-              href="#contact"
-              className="text-xs font-semibold tracking-[0.18em] uppercase text-teal-400 border border-teal-500/50 px-5 py-2.5 hover:bg-teal-500/10 hover:border-teal-400 transition-all duration-200"
+            <Button
+              render={<Link href="#contact" />}
+              className="text-xs font-semibold tracking-[0.18em] uppercase text-teal-400 border border-teal-500/50 px-5 py-2.5 hover:bg-teal-500/10 hover:border-teal-400 transition-all duration-200 rounded-none bg-transparent h-auto"
             >
               GET IN TOUCH
-            </Link>
+            </Button>
           </div>
 
           {/* Mobile Toggle */}
-          <button
-            className="md:hidden text-gray-300 hover:text-teal-400 transition-colors p-2"
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden text-gray-300 hover:text-teal-400 hover:bg-transparent transition-colors"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -93,13 +96,12 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
-          <Link
-            href="#contact"
-            onClick={() => setMenuOpen(false)}
-            className="inline-block text-xs font-semibold tracking-[0.18em] uppercase text-teal-400 border border-teal-500/50 px-6 py-3 hover:bg-teal-500/10 transition-all"
+          <Button
+            render={<Link href="#contact" onClick={() => setMenuOpen(false)} />}
+            className="text-xs font-semibold tracking-[0.18em] uppercase text-teal-400 border border-teal-500/50 px-6 py-3 hover:bg-teal-500/10 transition-all rounded-none bg-transparent h-auto"
           >
             GET IN TOUCH
-          </Link>
+          </Button>
         </div>
       )}
     </nav>
