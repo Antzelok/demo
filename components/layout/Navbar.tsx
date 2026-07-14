@@ -2,9 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/lib/constants";
-import { Button } from "@/components/ui/button";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -18,66 +17,75 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-black/80 backdrop-blur-xl border-b border-blue-900/40 shadow-lg shadow-blue-950/20"
+          ? "bg-[#020d0d]/90 backdrop-blur-xl border-b border-teal-900/30"
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18 py-4">
+      <div className="max-w-350 mx-auto px-8 md:px-16 lg:px-24">
+        <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link href="#home" className="flex items-center gap-1">
-            <span className="text-xl font-black tracking-tight text-white uppercase">
-              Draw
-            </span>
-            <span className="text-xl font-black tracking-tight text-blue-500 uppercase">
-              bridge
+            {/* Dot-grid logo mark */}
+            <div className="grid grid-cols-3 gap-0.75 mr-2.5">
+              {Array.from({ length: 9 }).map((_, i) => (
+                <div
+                  key={i}
+                  className={`w-1 h-1 rounded-full ${
+                    i === 4 ? "bg-teal-400" : "bg-teal-700/70"
+                  }`}
+                />
+              ))}
+            </div>
+            <span className="text-sm font-bold tracking-[0.25em] text-white uppercase">
+              DRAWBRIDGE
             </span>
           </Link>
 
-          {/* Desktop Nav */}
-          <ul className="hidden md:flex items-center gap-8">
-            {NAV_LINKS.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  className="text-sm font-medium text-gray-300 hover:text-blue-400 transition-colors duration-200"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {/* Desktop Nav — right side */}
+          <div className="hidden md:flex items-center gap-10">
+            <ul className="flex items-center gap-8">
+              {NAV_LINKS.filter((l) => l.label !== "Home").map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-xs font-medium tracking-[0.18em] uppercase text-gray-400 hover:text-teal-400 transition-colors duration-200"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
 
-          {/* CTA Button */}
-          <Button
-            render={<Link href="#contact" />}
-            className="hidden md:flex rounded-full border border-blue-500/60 bg-transparent text-blue-400 text-sm font-medium hover:bg-blue-600 hover:border-blue-600 hover:text-white h-10 px-5 gap-2"
-          >
-            Start Project <ArrowRight size={14} />
-          </Button>
+            <Link
+              href="#contact"
+              className="text-xs font-semibold tracking-[0.18em] uppercase text-teal-400 border border-teal-500/50 px-5 py-2.5 hover:bg-teal-500/10 hover:border-teal-400 transition-all duration-200"
+            >
+              GET IN TOUCH
+            </Link>
+          </div>
 
           {/* Mobile Toggle */}
           <button
-            className="md:hidden text-gray-300 hover:text-white transition-colors p-2"
+            className="md:hidden text-gray-300 hover:text-teal-400 transition-colors p-2"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
           >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="md:hidden bg-black/95 backdrop-blur-xl border-b border-blue-900/40 py-6 px-6">
-          <ul className="flex flex-col gap-4 mb-6">
+        <div className="md:hidden bg-[#020d0d]/98 backdrop-blur-xl border-b border-teal-900/30 py-8 px-8">
+          <ul className="flex flex-col gap-5 mb-8">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-base text-gray-300 hover:text-blue-400 transition-colors"
+                  className="text-sm tracking-[0.2em] uppercase text-gray-400 hover:text-teal-400 transition-colors"
                   onClick={() => setMenuOpen(false)}
                 >
                   {link.label}
@@ -85,12 +93,13 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
-          <Button
-            render={<Link href="#contact" onClick={() => setMenuOpen(false)} />}
-            className="w-full rounded-full border border-blue-500/60 bg-transparent text-blue-400 text-sm font-medium hover:bg-blue-600 hover:border-blue-600 hover:text-white h-11 gap-2"
+          <Link
+            href="#contact"
+            onClick={() => setMenuOpen(false)}
+            className="inline-block text-xs font-semibold tracking-[0.18em] uppercase text-teal-400 border border-teal-500/50 px-6 py-3 hover:bg-teal-500/10 transition-all"
           >
-            Start Project <ArrowRight size={14} />
-          </Button>
+            GET IN TOUCH
+          </Link>
         </div>
       )}
     </nav>

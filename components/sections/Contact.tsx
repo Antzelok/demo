@@ -18,24 +18,24 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="relative py-28 bg-[#020209] overflow-hidden"
+      className="relative py-28 bg-[#020d0d] overflow-hidden"
     >
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-150 h-px bg-linear-to-r from-transparent via-blue-700/50 to-transparent" />
-      <div className="absolute bottom-0 right-0 w-125 h-125 bg-blue-900/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/2 left-0 w-75 h-75 bg-blue-800/8 rounded-full blur-[80px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-150 h-px bg-linear-to-r from-transparent via-teal-700/50 to-transparent" />
+      <div className="absolute bottom-0 right-0 w-125 h-125 bg-teal-900/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-0 w-75 h-75 bg-teal-800/8 rounded-full blur-[80px] pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         {/* CTA Banner */}
-        <div className="relative rounded-3xl overflow-hidden mb-20 bg-linear-to-br from-blue-900/40 via-blue-950/30 to-black border border-blue-700/30 p-10 md:p-16 text-center">
-          <div className="absolute inset-0 bg-linear-to-br from-blue-600/10 to-transparent pointer-events-none" />
+        <div className="relative rounded-3xl overflow-hidden mb-20 bg-linear-to-br from-teal-900/40 via-teal-950/30 to-black border border-teal-700/30 p-10 md:p-16 text-center">
+          <div className="absolute inset-0 bg-linear-to-br from-teal-600/10 to-transparent pointer-events-none" />
           <div className="relative z-10">
-            <p className="text-blue-400 text-sm font-medium tracking-widest uppercase mb-4">
+            <p className="text-teal-400 text-sm font-medium tracking-widest uppercase mb-4">
               Let&apos;s work together
             </p>
             <h2 className="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
               Ready to build your
               <br />
-              <span className="text-blue-400">next big thing?</span>
+              <span className="text-teal-400">next big thing?</span>
             </h2>
             <p className="text-gray-400 text-lg max-w-xl mx-auto mb-10">
               Let&apos;s discuss your project, your goals, and how we can help
@@ -43,7 +43,7 @@ const Contact = () => {
             </p>
             <Button
               render={<a href="mailto:hello@drawbridge.dev" />}
-              className="rounded-full bg-blue-600 hover:bg-blue-500 text-white px-8 h-12 font-bold text-sm shadow-xl shadow-blue-900/50 border-0"
+              className="rounded-full bg-teal-600 hover:bg-teal-500 text-white px-8 h-12 font-bold text-sm shadow-xl shadow-teal-900/50 border-0"
             >
               Get In Touch <ArrowRight size={16} />
             </Button>
@@ -53,12 +53,12 @@ const Contact = () => {
         {/* Contact grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-700/40 bg-blue-950/30 text-blue-400 text-xs font-medium tracking-wider uppercase mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-teal-700/40 bg-teal-950/30 text-teal-400 text-xs font-medium tracking-wider uppercase mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-400" />
               Contact
             </div>
             <h3 className="text-3xl font-black text-white mb-4">
-              Start a <span className="text-blue-400">conversation</span>
+              Start a <span className="text-teal-400">conversation</span>
             </h3>
             <p className="text-gray-400 text-base leading-relaxed mb-8">
               Whether you have a clear vision or just an idea — we&apos;re here
@@ -71,8 +71,8 @@ const Contact = () => {
                 { icon: MapPin, label: "Location", value: "San Francisco, CA" },
               ].map(({ icon: Icon, label, value }) => (
                 <div key={label} className="flex items-center gap-4">
-                  <div className="w-11 h-11 flex items-center justify-center rounded-xl bg-blue-950 border border-blue-800/50 shrink-0">
-                    <Icon size={18} className="text-blue-400" />
+                  <div className="w-11 h-11 flex items-center justify-center rounded-xl bg-teal-950 border border-teal-800/50 shrink-0">
+                    <Icon size={18} className="text-teal-400" />
                   </div>
                   <div>
                     <p className="text-gray-500 text-xs uppercase tracking-wider">
@@ -86,7 +86,7 @@ const Contact = () => {
           </div>
 
           {/* Form Card */}
-          <Card className="bg-white/3 border-blue-900/30 rounded-2xl shadow-none ring-0">
+          <Card className="bg-white/3 border-teal-900/30 rounded-2xl shadow-none ring-0">
             <CardContent className="p-8">
               <form
                 className="flex flex-col gap-5"
@@ -100,7 +100,7 @@ const Contact = () => {
                     <Input
                       type="text"
                       placeholder="John Smith"
-                      className="bg-white/4 border-blue-900/40 focus-visible:border-blue-600/70 focus-visible:ring-blue-600/20 rounded-xl h-11 text-white placeholder:text-gray-600"
+                      className="bg-white/4 border-teal-900/40 focus-visible:border-teal-600/70 focus-visible:ring-teal-600/20 rounded-xl h-11 text-white placeholder:text-gray-600"
                     />
                   </div>
                   <div className="flex flex-col gap-2">
@@ -110,7 +110,7 @@ const Contact = () => {
                     <Input
                       type="email"
                       placeholder="john@company.com"
-                      className="bg-white/4 border-blue-900/40 focus-visible:border-blue-600/70 focus-visible:ring-blue-600/20 rounded-xl h-11 text-white placeholder:text-gray-600"
+                      className="bg-white/4 border-teal-900/40 focus-visible:border-teal-600/70 focus-visible:ring-teal-600/20 rounded-xl h-11 text-white placeholder:text-gray-600"
                     />
                   </div>
                 </div>
@@ -120,10 +120,10 @@ const Contact = () => {
                     Project Type
                   </Label>
                   <Select>
-                    <SelectTrigger className="w-full bg-white/4 border-blue-900/40 focus-visible:border-blue-600/70 focus-visible:ring-blue-600/20 rounded-xl h-11 text-gray-300 data-placeholder:text-gray-600">
+                    <SelectTrigger className="w-full bg-white/4 border-teal-900/40 focus-visible:border-teal-600/70 focus-visible:ring-teal-600/20 rounded-xl h-11 text-gray-300 data-placeholder:text-gray-600">
                       <SelectValue placeholder="Select a service" />
                     </SelectTrigger>
-                    <SelectContent className="bg-[#0a0a1a] border-blue-900/50 text-gray-200">
+                    <SelectContent className="bg-[#030e0e] border-teal-900/50 text-gray-200">
                       <SelectItem value="web">Web Development</SelectItem>
                       <SelectItem value="mobile">Mobile App</SelectItem>
                       <SelectItem value="design">UI/UX Design</SelectItem>
@@ -142,13 +142,13 @@ const Contact = () => {
                   <Textarea
                     rows={4}
                     placeholder="Tell us about your project..."
-                    className="bg-white/4 border-blue-900/40 focus-visible:border-blue-600/70 focus-visible:ring-blue-600/20 rounded-xl text-white placeholder:text-gray-600 resize-none min-h-28"
+                    className="bg-white/4 border-teal-900/40 focus-visible:border-teal-600/70 focus-visible:ring-teal-600/20 rounded-xl text-white placeholder:text-gray-600 resize-none min-h-28"
                   />
                 </div>
 
                 <Button
                   type="submit"
-                  className="rounded-full bg-blue-600 hover:bg-blue-500 text-white h-11 font-semibold text-sm shadow-lg shadow-blue-900/40 border-0 mt-1"
+                  className="rounded-full bg-teal-600 hover:bg-teal-500 text-white h-11 font-semibold text-sm shadow-lg shadow-teal-900/40 border-0 mt-1"
                 >
                   Send Message <ArrowRight size={15} />
                 </Button>
